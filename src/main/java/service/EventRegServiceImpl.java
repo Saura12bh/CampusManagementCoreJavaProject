@@ -16,7 +16,12 @@ EventRegRepo err=new EventRegRepoImpl();
 	@Override
 	public List<Event> getAllRegEvent(int sid) {
 		// TODO Auto-generated method stub
-		return null;
+		return err.getAllRegEvent(sid);
+	}
+	@Override
+	public Event getEventCapacityDetails(int eid) {
+		// TODO Auto-generated method stub
+		return err.getEventCapacityDetails(eid);
 	}
 
 }

@@ -1,4 +1,5 @@
 package model;
+
 import java.util.*;
 import lombok.Data;
 
@@ -9,4 +10,7 @@ public class Event {
 	private Date edate;
 	private String venue;
 	private int capacity;
+	private int registered;
+	private int available;
+
 }

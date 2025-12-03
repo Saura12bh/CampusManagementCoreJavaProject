@@ -10,6 +10,8 @@ public class EventRegHelper {
 		List<Student> list1;
 		EventRegService ers = new EventRegServiceImpl();
 		StudentService sr = new StudentServiceImpl();
+		EventService er = new EventServiceImpl();
+		Event model=new Event();
 		Scanner sc = new Scanner(System.in);
 		boolean b = true;
 		do {
@@ -25,7 +27,6 @@ public class EventRegHelper {
 			switch (ch) {
 			case 1:
 				// All students of a specific event
-				EventService er = new EventServiceImpl();
 				list = er.getAllEvents();
 				System.out.println("Events Are Below");
 				System.out.println("eid" + "\t\t" + "name" + "\t\t" + "edate" + "\t\t" + "venue" + "\t\t" + "capacity");
@@ -41,7 +42,9 @@ public class EventRegHelper {
 					list1.forEach(lst -> System.out.println(
 							lst.getSid() + "\t" + lst.getName() + "\t" + lst.getEmail() + "\t" + lst.getDepartment()));
 					System.out.println("______________________________________");
-
+				}
+				else {
+					System.out.println("Student Not found");
 				}
 				break;
 			case 2:
@@ -49,18 +52,42 @@ public class EventRegHelper {
 				System.out.println("Student Are Below");
 				list1 = sr.allStudent();
 				System.out.println("sid" + "\t" + "name" + "\t" + "email" + "\t" + "department");
-				list1.forEach(lst -> System.out.println(lst.getSid() + "\t" + lst.getName() + "\t" + lst.getEmail()
-						+ "\t" + lst.getDepartment()));
+				list1.forEach(lst -> System.out.println(
+						lst.getSid() + "\t" + lst.getName() + "\t" + lst.getEmail() + "\t" + lst.getDepartment()));
 				System.out.println("______________________________________");
 				System.out.println("Enter Student Id to Check which Event are Registered By Student");
-				int sid=sc.nextInt();
-				list=ers.getAllRegEvent(sid);
-
+				int sid = sc.nextInt();
+				list = ers.getAllRegEvent(sid);
+				System.out.println("Events Are Below");
+				System.out.println("eid" + "\t\t" + "name" + "\t\t" + "edate" + "\t\t" + "venue" + "\t\t" + "capacity");
+				list.forEach((lst) -> System.out.println(lst.getEid() + "\t" + lst.getName() + "\t\t" + lst.getEdate()
+						+ "\t\t" + lst.getVenue() + "\t\t" + lst.getCapacity()));
+				System.out.println("______________________________________");
 				break;
 			case 3:
-				// (Registered count < capacity)
+				list = er.getAllEvents();
+				System.out.println("Events Are Below");
+				System.out.println("eid" + "\t\t" + "name" + "\t\t" + "edate" + "\t\t" + "venue" + "\t\t" + "capacity");
+				list.forEach((lst) -> System.out.println(lst.getEid() + "\t" + lst.getName() + "\t\t" + lst.getEdate()
+						+ "\t\t" + lst.getVenue() + "\t\t" + lst.getCapacity()));
+				System.out.println("______________________________________");
+				System.out.println("Enter Event Id to Display Capacity");
+				eid=sc.nextInt();
+				model=ers.getEventCapacityDetails(eid);
+				if(model!=null)
+				{
+					System.out.println("\n------ Event Capacity Status ------");
+				    System.out.println("Event ID        : " + model.getEid());
+				    System.out.println("Event Name      : " + model.getName());
+				    System.out.println("Capacity        : " + model.getCapacity());
+				    System.out.println("Registered      : " + model.getRegistered());
+				    System.out.println("Available Seats : " + model.getAvailable());
+				    System.out.println("-----------------------------------");
+				}
+				else {
+					System.out.println("Event Not Found");
 
-				System.out.println("Enter Student Id to Update Student record");
+				}
 				break;
 			case 7:
 				b = false;
